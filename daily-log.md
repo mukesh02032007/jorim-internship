@@ -10,3 +10,9 @@
 * **Done:** Practised Python data structures (list, tuple, set, dict, comprehensions). Completed 5 exercises: word counter (dict and `Counter`), remove duplicates keeping order, two lists to a dict with `zip`, top scorer from a dict, and a comprehension drill.
 * **Learned:** `list(set(x))` loses order, so use a set plus a loop. `b = a` doesn't copy a list; both names point to the same list. `zip` pairs two lists, and `Counter` replaces a manual counting loop.
 * **Next:** File handling (CSV and JSON) and exceptions, then OOP.
+
+### Day 3 — Dec 11, 2026
+* **Done:** Practised file handling and exceptions. Built a marks program: read `marks.csv` with `csv.DictReader`, skipped bad rows (blank mark, "absent") using `try/except ValueError` and counted them, printed average, highest and lowest, wrote results to `report.json`, and handled a missing file without crashing.
+* **Problems and fixes:** None
+* **Learned:** `with open(...)` closes the file automatically. Real data is messy, so a program should skip or report bad rows instead of crashing. `csv.DictReader` gives each row as a dict, and `json.dump` writes results to a file.
+* **Next:** start the CLI expense tracker.
