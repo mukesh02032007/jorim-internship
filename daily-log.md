@@ -16,3 +16,8 @@
 * **Problems and fixes:** None
 * **Learned:** `with open(...)` closes the file automatically. Real data is messy, so a program should skip or report bad rows instead of crashing. `csv.DictReader` gives each row as a dict, and `json.dump` writes results to a file.
 * **Next:** start the CLI expense tracker.
+
+### Day 4 — Dec 11, 2026
+* **Done:** Practised OOP in Python: `BankAccount` (deposit and withdraw with validation), `SavingsAccount` (inheritance), and an `Expense` class. Started the CLI expense tracker with a menu loop and JSON storage.
+* **Learned:** A class should protect its own rules, so `withdraw()` blocks a negative balance instead of relying on the caller. `@property` gives read-only access to a value. Inheritance reuses a parent class's code. Custom exceptions give clear errors.
+* **Next:** Continue the expense tracker with the Python libraries topic (`requests`, `pandas` basics), and add unit tests.
