@@ -1,3 +1,4 @@
+import json
 class Expense():
     def __init__(self,title,amount,category="Other"):
         if amount<0:
@@ -12,9 +13,16 @@ class Expense():
         return cls(data["title"], data["amount"], data["category"])
     def __str__(self):
         return f"{self.title} - ₹{self.amount} ({self.category})"
-try:
-    bad=Expense("Bad", -50, "Food")
-except ValueError as e:
-    print("Blocked:", e)
-e = Expense("Lunch", 120, "Food")
-print(Expense.from_dict(e.to_dict()))  
+def load_expenses(filename="expenses.json"):
+    try:
+        with open(filename, "r") as f:
+            return [Expense.from_dict(d) for d in json.load(f)]
+    except (FileNotFoundError,json.JSONDecodeError):
+        return []
+def save_expenses(expenses, filename="expenses.json"):
+    with open(filename, "w") as f:
+        json.dump([e.to_dict() for e in expenses], f, indent=2)
+expenses = load_expenses()
+expenses.append(Expense("Lunch", 120, "Food"))
+save_expenses(expenses)
+print(len(expenses))
