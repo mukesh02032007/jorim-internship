@@ -21,3 +21,9 @@
 * **Done:** Practised OOP in Python: `BankAccount` (deposit and withdraw with validation), `SavingsAccount` (inheritance), and an `Expense` class. Started the CLI expense tracker with a menu loop and JSON storage.
 * **Learned:** A class should protect its own rules, so `withdraw()` blocks a negative balance instead of relying on the caller. `@property` gives read-only access to a value. Inheritance reuses a parent class's code. Custom exceptions give clear errors.
 * **Next:** Continue the expense tracker with the Python libraries topic (`requests`, `pandas` basics), and add unit tests.
+
+### Day 5 — Dec 16, 2026
+* **Done:** Built `BankAccount`, `SavingsAccount` (inheritance) and an `Expense` class. Built a CLI expense tracker with JSON save and load.
+* **Problems and fixes:**  Empty expenses.json caused JSONDecodeError (deleted it).
+* **Learned:** `@property`, inheritance, custom exceptions, `__str__` and `@classmethod`. A class should enforce its own rules.
+* **Next:** Continue the expense tracker: input validation, split into `models.py`, `storage.py` and `main.py`, and write unit tests.
