@@ -22,7 +22,29 @@ def load_expenses(filename="expenses.json"):
 def save_expenses(expenses, filename="expenses.json"):
     with open(filename, "w") as f:
         json.dump([e.to_dict() for e in expenses], f, indent=2)
-expenses = load_expenses()
-expenses.append(Expense("Lunch", 120, "Food"))
-save_expenses(expenses)
-print(len(expenses))
+def main():
+    expenses = load_expenses()
+    while True:
+        print("\n1. Add expense  2. List expenses  3. Quit")
+        choice = input("Choose: ")
+        if choice == "1":
+            title = input("Title: ")
+            category = input("Category: ")
+            try:
+                amount = float(input("Amount: "))
+                expenses.append(Expense(title, amount, category))
+                save_expenses(expenses)
+                print("Added.")
+            except ValueError as e:
+                print("Invalid:", e)
+        elif choice == "2":
+            if not expenses:
+                print("No expenses yet.")
+            else:
+                for e in expenses:
+                    print(e)
+        elif choice == "3":
+            break
+        else:
+            print("Choose 1, 2 or 3.")
+main()
