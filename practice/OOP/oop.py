@@ -30,10 +30,8 @@ try:
     sac1.withdraw(5000)
 except InsufficientBalance as e:
     print("Blocked:", e)
-
 try:
     sac1.deposit(-100)
 except ValueError as e:
     print("Blocked:", e)
-
-print(sac1)  # mukesh:$1050.0
+print(sac1)  
