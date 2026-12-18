@@ -27,3 +27,8 @@
 * **Problems and fixes:**  Empty expenses.json caused JSONDecodeError (deleted it).
 * **Learned:** `@property`, inheritance, custom exceptions, `__str__` and `@classmethod`. A class should enforce its own rules.
 * **Next:** Continue the expense tracker: input validation, split into `models.py`, `storage.py` and `main.py`, and write unit tests.
+
+### Day 6 — Dec 18, 2026
+* **Done:** Finished the expense tracker: handled empty or missing `expenses.json` in code, added delete expense and total per category, validated input (negative amounts, empty titles, non-numeric input), split the code into `models.py`, `storage.py` and `main.py`, and wrote unit tests in `test_expenses.py` run with `python -m unittest`.
+* **Learned:** Keeping models, storage and the menu in separate files makes each part easier to test and change. Tests catch breakage when code changes. Validation belongs in the class, not only in the menu.
+* **Next:** Week 3 libraries: `requests`, BeautifulSoup, pandas basics, then concurrency.
