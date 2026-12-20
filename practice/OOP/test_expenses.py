@@ -22,7 +22,6 @@ class TestExpenses(unittest.TestCase):
     try:
       save_expenses(expenses, filename=tmp_path)
       loaded = load_expenses(filename=tmp_path)
-
       self.assertEqual(len(loaded), 2)
       self.assertEqual(loaded[0].to_dict(), expenses[0].to_dict())
       self.assertEqual(loaded[1].to_dict(), expenses[1].to_dict())
