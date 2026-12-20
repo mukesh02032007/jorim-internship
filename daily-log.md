@@ -32,3 +32,9 @@
 * **Done:** Finished the expense tracker: handled empty or missing `expenses.json` in code, added delete expense and total per category, validated input (negative amounts, empty titles, non-numeric input), split the code into `models.py`, `storage.py` and `main.py`, and wrote unit tests in `test_expenses.py` run with `python -m unittest`.
 * **Learned:** Keeping models, storage and the menu in separate files makes each part easier to test and change. Tests catch breakage when code changes. Validation belongs in the class, not only in the menu.
 * **Next:** Week 3 libraries: `requests`, BeautifulSoup, pandas basics, then concurrency.
+
+### Day 7 — Dec 20, 2026
+* **Done:** Practised `requests`, BeautifulSoup and pandas. Fetched JSONPlaceholder posts and counted posts per `userId`. Scraped `books.toscrape.com` (pages 1–3) into `books.csv`. Cleaned the prices and ran summary stats in pandas.
+* **Problems and fixes:** `requests.py` shadowed the library, so I renamed it `api_demo.py`. `Counter` needs an iterable, so I used a generator. `Â£` turned prices into `NaN`, so I stripped non-numeric characters with a regex.
+* **Learned:** Never name a script after a library. Use a `User-Agent` and `time.sleep()` when scraping. `drop_duplicates()` and `dropna()` return a new DataFrame, so assign the result back.
+* **Next:** Concurrency with `ThreadPoolExecutor`, then the Pillow image resizer.
