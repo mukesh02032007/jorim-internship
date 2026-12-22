@@ -38,3 +38,10 @@
 * **Problems and fixes:** `requests.py` shadowed the library, so I renamed it `api_demo.py`. `Counter` needs an iterable, so I used a generator. `Â£` turned prices into `NaN`, so I stripped non-numeric characters with a regex.
 * **Learned:** Never name a script after a library. Use a `User-Agent` and `time.sleep()` when scraping. `drop_duplicates()` and `dropna()` return a new DataFrame, so assign the result back.
 * **Next:** Concurrency with `ThreadPoolExecutor`, then the Pillow image resizer.
+
+## Day 8 — Dec 22, 2026
+* **Done:** Practised concurrency with `ThreadPoolExecutor` in `practice/Concurrency/thread_pool.py`. Benchmarked sequential vs 8-worker threaded API fetches (`jsonplaceholder.typicode.com`), downloaded 10 images concurrently into `images/`, and added per-item error handling with an intentional 404 URL.
+* **Problems and fixes:** Added a `dict` (`{future: index}`) around `as_completed()` so failed downloads report their exact index instead of crashing the batch.
+* **Learned:** Use `ThreadPoolExecutor` for I/O-bound tasks. `ex.submit()` + `as_completed()` yields results fastest-first and allows per-item `try/except`, while `ex.map()` keeps input order but fails the whole batch on one error. Use `Path(__file__).parent` and `write_bytes()` for saving binary image data.
+-Sequential: 11.18s | Threaded (8 workers): 2.15s (speed up: 5.19x faster).
+* **Next:**Pillow image resizer.
