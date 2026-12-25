@@ -50,4 +50,4 @@
 * **Done:** Built a bulk Pillow image resizer (`practice/Concurrency/image_resizer.py`) with `thumbnail()`, RGBA/P to RGB conversion, JPEG export, `argparse` (`--width`, `--quality`) and `[done/total]` progress. Benchmarked `ThreadPoolExecutor` vs `ProcessPoolExecutor`.
 * **Problems and fixes:** `FileNotFoundError` fixed with `Path(__file__).parent`; `".webg"` typo fixed to `".webp"`. Added `if __name__ == "__main__":` for Windows process spawning and passed `(path, width, quality)` as a tuple.
 * **Learned:** Pillow's encoder name must be `"JPEG"`. On 10 images, threads took 0.08s vs 0.92s for processes, because spawn overhead dominates small batches.
-* **Next:** Benchmark on 50+ images and add `resized/` to `.gitignore`.
+* **Next:** HTML, CSS and a responsive page
