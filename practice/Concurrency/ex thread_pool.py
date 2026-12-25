@@ -42,4 +42,31 @@ def download_image(i,url):
 with ThreadPoolExecutor(max_workers=5) as ex:
     fut=[ex.submit(download_image,i,url) for i,url in enumerate(urls,start=1)]
     for f in as_completed(fut):
-        print("Saved:"f.result())
+        print("Saved:",f.result())
+
+#3.Add error handling so one bad URL doesn't kill the batch.
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+import requests
+IMAGE_URLS = [
+    f"https://picsum.photos/seed/{i}/600/400" for i in range(1, 11)
+] + ["https://picsum.photos/this-does-not-exist-404"]  # intentional bad URL
+OUT_DIR = Path(__file__).parent / "images"
+OUT_DIR.mkdir(exist_ok=True)
+def download_image(index, url):
+    r = requests.get(url, timeout=10)
+    r.raise_for_status()
+    file_path = OUT_DIR / f"img_{index}.jpg"
+    file_path.write_bytes(r.content)
+    return file_path.name
+with ThreadPoolExecutor(max_workers=5) as ex:
+    futures = {
+        ex.submit(download_image, i, url): i
+        for i, url in enumerate(IMAGE_URLS, start=1)
+    }
+    for f in as_completed(futures):
+        idx = futures[f]
+        try:
+            print(f"OK [{idx}]: {f.result()}")
+        except Exception as err:
+            print(f"FAIL [{idx}]: {err}")
