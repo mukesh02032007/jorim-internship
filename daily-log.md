@@ -51,3 +51,9 @@
 * **Problems and fixes:** `FileNotFoundError` fixed with `Path(__file__).parent`; `".webg"` typo fixed to `".webp"`. Added `if __name__ == "__main__":` for Windows process spawning and passed `(path, width, quality)` as a tuple.
 * **Learned:** Pillow's encoder name must be `"JPEG"`. On 10 images, threads took 0.08s vs 0.92s for processes, because spawn overhead dominates small batches.
 * **Next:** HTML, CSS and a responsive page
+
+## Day 10 — Dec 27, 2026
+* **Done:** Built a responsive one-page portfolio (`web/index.html`, `web/style.css`) with nav links, about section, skills table, three flexbox project cards with GitHub links and a contact form.
+* **Problems and fixes:**  email input's `name="name"` changed to `"email"`; added the missing submit button.
+* **Learned:** `justify-content` aligns along the main axis and `align-items` along the cross axis. `flex-wrap` lets the cards stack on narrow screens.
+* **Next:** Bootstrap and JavaScript (the contact form doesn't send data yet)

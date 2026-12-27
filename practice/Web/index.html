@@ -1,23 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>My page</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <header><h1>MUKESH P</h1><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></header>
-        <main>
-            <section id="about"><h2>About</h2><p>Python full stack intern.</p><img src="image1.jpg" alt="Photo" width="150">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>MUKESH P</h1>
+        <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main>
+        <section id="about">
+            <h2>About</h2>
+            <p>I'm a B.Tech AI and Data Science student, currently doing a Python Full Stack internship at Jorim Technology Solutions.
+            I enjoy building data and web projects.</p>
+            <img src="image1.jpg" alt="Photo" width="150">
             <table>
-                <tr><th>Skill</th><th>Level</th></tr>
-                <tr><td>Python</td><td>Intermediate</td></tr>
-                <tr><td>HTML</td><td>Beginner</td></tr>
-                <tr><td>SQL</td><td>Intermediate</td></tr>
-            </table></section>
-            <section id="projects"><h2>Projects</h2><ul><li>Expense tracker</li><li>Web scraper</li></ul></section>
-            <section id="contact"><h2>Contact</h2>
+                <tr>
+                    <th>Skill</th>
+                    <th>Level</th>
+                </tr>
+                <tr>
+                    <td>Python</td>
+                    <td>Intermediate</td>
+                </tr>
+                <tr>
+                    <td>HTML</td>
+                    <td>Beginner</td>
+                </tr>
+                <tr>
+                    <td>SQL</td>
+                    <td>Intermediate</td>
+                </tr>
+            </table>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3>CGPA Calculator</h3>
+                    <p>Excel GPA/CGPA tool for Anna University R2023.</p>
+                    <a href="https://github.com/mukesh02032007/CGPA-calculator">GitHub</a>
+                </article>
+                <article class="card">
+                    <h3>Power BI institute dashboard</h3>
+                    <p>Power BI report on institute enrollment and fees.</p>
+                    <a href="https://github.com/mukesh02032007/abc-institute-powerbi-dashboard">GitHub</a>
+                </article>
+                <article class="card">
+                    <h3>jorim-internship</h3>
+                    <p>Python Full Stack Development internship work.</p>
+                    <a href="https://github.com/mukesh02032007/jorim-internship/tree/main">GitHub</a>
+                </article>
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
             <form>
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" required>
@@ -26,8 +68,10 @@
                 <label for="message">Message</label>
                 <textarea id="message" name="message" rows="4" required></textarea>
                 <button type="submit">Send</button>
-            </form></section>
-        </main>
-        <footer>&copy; 2026 Mukesh P</footer>
-    </body>
+            </form>
+        </section>
+    </main>
+    <footer>&copy; 2026 Mukesh P</footer>
+</body>
+
 </html>
