@@ -56,4 +56,4 @@
 * **Done:** Built a responsive one-page portfolio (`web/index.html`, `web/style.css`) with nav links, about section, skills table, three flexbox project cards with GitHub links and a contact form.
 * **Problems and fixes:**  email input's `name="name"` changed to `"email"`; added the missing submit button.
 * **Learned:** `justify-content` aligns along the main axis and `align-items` along the cross axis. `flex-wrap` lets the cards stack on narrow screens.
-* **Next:** Bootstrap and JavaScript (the contact form doesn't send data yet)
+* **Next:** Bootstrap and JavaScript 
