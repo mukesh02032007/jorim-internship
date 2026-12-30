@@ -57,3 +57,9 @@
 * **Problems and fixes:**  email input's `name="name"` changed to `"email"`; added the missing submit button.
 * **Learned:** `justify-content` aligns along the main axis and `align-items` along the cross axis. `flex-wrap` lets the cards stack on narrow screens.
 * **Next:** Bootstrap and JavaScript (the contact form doesn't send data yet)
+
+## Day 11 — Dec 29, 2026
+* **Done:** Replaced custom CSS with Bootstrap 5 (`web/index.html`, `web/script.js`) to build a responsive navbar, project card grid (`row`/`col-md-4`), and contact form. Added JavaScript form validation for empty fields and email format, tested it, and pushed `web/` to GitHub.
+* **Problems and fixes:** Moved the `<script>` tags to the bottom of `<body>` so `script.js` runs after the HTML loads, and renamed the form's ID from `contact` to `contact-form` to fix a duplicate ID conflict with `<section id="contact">`.
+* **Learned:** JavaScript variables, functions, the DOM (`getElementById`), and click/submit events. `e.preventDefault()` stops the form's default reload, `classList.toggle()` controls Bootstrap's `is-invalid` error state, and client-side validation isn't secure on its own without server-side checks.
+* **Next:** Backend integration (the validated contact form still doesn't send or store data yet).
