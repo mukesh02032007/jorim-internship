@@ -39,27 +39,33 @@
 * **Learned:** Never name a script after a library. Use a `User-Agent` and `time.sleep()` when scraping. `drop_duplicates()` and `dropna()` return a new DataFrame, so assign the result back.
 * **Next:** Concurrency with `ThreadPoolExecutor`, then the Pillow image resizer.
 
-## Day 8 — Dec 22, 2026
+### Day 8 — Dec 22, 2026
 * **Done:** Practised concurrency with `ThreadPoolExecutor` in `practice/Concurrency/thread_pool.py`. Benchmarked sequential vs 8-worker threaded API fetches (`jsonplaceholder.typicode.com`), downloaded 10 images concurrently into `images/`, and added per-item error handling with an intentional 404 URL.
 * **Problems and fixes:** Added a `dict` (`{future: index}`) around `as_completed()` so failed downloads report their exact index instead of crashing the batch.
 * **Learned:** Use `ThreadPoolExecutor` for I/O-bound tasks. `ex.submit()` + `as_completed()` yields results fastest-first and allows per-item `try/except`, while `ex.map()` keeps input order but fails the whole batch on one error. Use `Path(__file__).parent` and `write_bytes()` for saving binary image data.
 -Sequential: 11.18s | Threaded (8 workers): 2.15s (speed up: 5.19x faster).
 * **Next:**Pillow image resizer.
 
-## Day 9 — Dec 25, 2026
+### Day 9 — Dec 25, 2026
 * **Done:** Built a bulk Pillow image resizer (`practice/Concurrency/image_resizer.py`) with `thumbnail()`, RGBA/P to RGB conversion, JPEG export, `argparse` (`--width`, `--quality`) and `[done/total]` progress. Benchmarked `ThreadPoolExecutor` vs `ProcessPoolExecutor`.
 * **Problems and fixes:** `FileNotFoundError` fixed with `Path(__file__).parent`; `".webg"` typo fixed to `".webp"`. Added `if __name__ == "__main__":` for Windows process spawning and passed `(path, width, quality)` as a tuple.
 * **Learned:** Pillow's encoder name must be `"JPEG"`. On 10 images, threads took 0.08s vs 0.92s for processes, because spawn overhead dominates small batches.
 * **Next:** HTML, CSS and a responsive page
 
-## Day 10 — Dec 27, 2026
+### Day 10 — Dec 27, 2026
 * **Done:** Built a responsive one-page portfolio (`web/index.html`, `web/style.css`) with nav links, about section, skills table, three flexbox project cards with GitHub links and a contact form.
 * **Problems and fixes:**  email input's `name="name"` changed to `"email"`; added the missing submit button.
 * **Learned:** `justify-content` aligns along the main axis and `align-items` along the cross axis. `flex-wrap` lets the cards stack on narrow screens.
 * **Next:** Bootstrap and JavaScript (the contact form doesn't send data yet)
 
-## Day 11 — Dec 30, 2026
+### Day 11 — Dec 30, 2026
 * **Done:** Replaced custom CSS with Bootstrap 5 (`web/index.html`, `web/script.js`) to build a responsive navbar, project card grid (`row`/`col-md-4`), and contact form. Added JavaScript form validation for empty fields and email format, tested it, and pushed `web/` to GitHub.
 * **Problems and fixes:** Moved the `<script>` tags to the bottom of `<body>` so `script.js` runs after the HTML loads, and renamed the form's ID from `contact` to `contact-form` to fix a duplicate ID conflict with `<section id="contact">`.
 * **Learned:** JavaScript variables, functions, the DOM (`getElementById`), and click/submit events. `e.preventDefault()` stops the form's default reload, `classList.toggle()` controls Bootstrap's `is-invalid` error state, and client-side validation isn't secure on its own without server-side checks.
 * **Next:** SQL basics (SELECT, WHERE, JOIN, GROUP BY), then Django.
+
+### Day 12 — Dec 31, 2026
+* **Done:** Created inventory_db with category and product tables; 30 SQL exercises.
+* **Problems and fixes:** None
+* **Learned:** JOIN returns only matching rows; LEFT JOIN keeps all left table rows. WHERE filters rows, HAVING filters groups.
+* **Next:** Django setup and first project
