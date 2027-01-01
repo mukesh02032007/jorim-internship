@@ -69,3 +69,9 @@
 * **Problems and fixes:** None
 * **Learned:** JOIN returns only matching rows; LEFT JOIN keeps all left table rows. WHERE filters rows, HAVING filters groups.
 * **Next:** Django setup and first project
+
+### Day 13 — Jan 1, 2027
+* **Done:** Started the `smart_inventory` Django project (`config/` and `inventory/`), configured `.env` with `django-environ`, registered `inventory` in `INSTALLED_APPS`, connected PostgreSQL (`inventory_db`), ran all 18 initial migrations, and created a superuser to test `/admin`.
+* **Problems and fixes:** Forgot the PostgreSQL password for `jorim_user`; reset it in pgAdmin under Login/Group Roles → Properties → Definition and updated `DATABASE_URL` in `.env`.
+* **Learned:** The `.` in `startproject config .` prevents an extra nested folder. `config/` holds site-wide settings while `inventory/` is one feature. Using `.env` with `DATABASE_URL` keeps credentials out of code.
+* **Next:** Build `Category` and `Product` models in `inventory/models.py`, then run `makemigrations` and `migrate`.
